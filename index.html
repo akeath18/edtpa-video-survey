@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WVU PETE edTPA Study: Video Survey</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* WVU brand: Blue #002855, Gold #EAAA00, Not Quite White #F7F7F7, Coal #181F23, Safety Blue #0062A3, Star City Blue #9DDAE6.
+   Type: Helvetica Neue (body) and Antonia (serif display) per WVU brand; system fallbacks below. */
+:root{color-scheme:light dark;
+ --blue:#002855;--gold:#EAAA00;--safety:#0062A3;--star:#9DDAE6;--sunset:#F58672;
+ --bg:light-dark(#F7F7F7,#181F23);--card:light-dark(#fff,#1F2A33);--ink:light-dark(#181F23,#F7F7F7);
+ --muted:light-dark(#554741,#BEB7B3);--line:light-dark(#BEB7B3,#3A4650);--link:light-dark(#0062A3,#9DDAE6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Antonia,"Iowan Old Style","Palatino Linotype",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(26px,4vw,34px);color:light-dark(var(--blue),#fff)}
+a{color:var(--link)}
+button,select,input{font:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;border-bottom:6px solid var(--gold)}
+header .in{max-width:1040px;margin:auto;padding:22px 20px 26px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.uni{font-weight:700;font-size:15px;letter-spacing:.01em;color:var(--gold);margin-bottom:6px}
+header h1{font-size:clamp(30px,5vw,46px);margin:0}
+.meta{font-size:15px;color:#d8e2ec}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.steps li{font-size:13px;padding:4px 10px;border-radius:20px;border:1px solid #ffffff55;color:#d8e2ec}
+.steps li.on{background:var(--gold);border-color:var(--gold);color:var(--blue);font-weight:700}
+.steps li.done{border-color:var(--gold);color:var(--gold)}
+</style>
+<header><div class="in">
+ <div><div class="uni">West Virginia University · PETE Student Teaching and edTPA Study</div>
+  <h1 id="title">Video survey</h1>
+  <div class="meta" id="sub">Five recorded responses · about 12 to 15 minutes</div></div>
+ <ol class="steps" id="steps" aria-label="Progress"></ol>
+</div></header>
+
+<style>
+main{max-width:1040px;margin:auto;padding:28px 20px 60px}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,30px);margin-bottom:18px}
+.lead{font-size:19px;max-width:66ch}
+.note{font-size:14px;color:var(--muted)}
+.draft{background:light-dark(#FFF4D1,#3a3010);border-left:5px solid var(--gold);padding:10px 14px;border-radius:6px;font-size:14px;margin-bottom:18px}
+ul.tidy{padding-left:1.2em;margin:.4em 0 1em}ul.tidy li{margin:.25em 0;max-width:70ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:light-dark(var(--blue),#fff);border-color:light-dark(var(--blue),#BEB7B3)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--blue)}
+.btn.rec{background:#B3261E;border-color:#B3261E}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+label.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.req{font-size:13px;color:var(--muted);margin-left:4px}
+.field{display:grid;gap:6px;margin:10px 0}
+.field select,.field input{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px}
+.err{color:light-dark(#B3261E,#F58672);font-weight:700}
+</style>
+<main>
+
+<section class="view" id="v-welcome">
+ <div class="draft" id="draftNote"><strong>Planning draft for committee and IRB review.</strong> Do not distribute, recruit, consent, record, or collect data until all required approvals are complete.</div>
+ <div class="card">
+  <h2 id="welcomeHead">Welcome</h2>
+  <p class="lead" id="welcomeLead"></p>
+  <p>The survey shows one prompt at a time. You can prepare briefly, record, stop, review, and retake before you submit each response. There are no preferred answers. Specific experiences are more useful than polished speeches.</p>
+  <fieldset class="field" id="kindBox" style="border:0;padding:0">
+   <legend>Which survey are you completing?</legend>
+   <label class="chk"><input type="radio" name="kind" id="kPre" value="pre"><span><strong>Pre video survey</strong> (start of the semester)</span></label>
+   <label class="chk"><input type="radio" name="kind" id="kPost" value="post"><span><strong>Post video survey</strong> (after the score milestone)</span></label>
+  </fieldset>
+  <div class="grid2">
+   <div class="field"><label for="first">First name</label><input id="first" autocomplete="given-name" maxlength="40"></div>
+   <div class="field"><label for="last">Last name</label><input id="last" autocomplete="family-name" maxlength="40"></div>
+  </div>
+  <div class="field"><label for="email">WVU email</label><input id="email" type="email" autocomplete="email" maxlength="80" placeholder="name@mix.wvu.edu"></div>
+  <p class="err" id="welcomeErr" role="alert"></p>
+  <div class="row"><button class="btn" id="startBtn">Begin</button></div>
+ </div>
+</section>
+
+<section class="view" id="v-consent">
+ <div class="card">
+  <h2>Study information and consent</h2>
+  <p class="lead">This study looks at how earlier physical education experiences shape beliefs and engagement with edTPA, how PETE structures shape preparation, and what supports and barriers candidates perceive during student teaching.</p>
+  <div class="grid2">
+   <div><strong>What you will do</strong><ul class="tidy" id="procList"></ul></div>
+   <div><strong>Your choices</strong><ul class="tidy">
+    <li>Your decision will not affect grades, placement, edTPA support, licensure recommendation, program standing, or services.</li>
+    <li>You may skip a question, retake before submitting, or withdraw as described in the approved consent form.</li>
+    <li>Recordings contain identifiable face and voice data. Your name is kept in a separate log, and reports use pseudonyms.</li>
+    <li>Reports use de-identified quotations and generalized details.</li></ul></div>
+  </div>
+  <fieldset style="border:0;padding:0;margin:10px 0 0">
+   <legend><strong>Consent choices</strong></legend>
+   <label class="chk"><input type="checkbox" id="c1"><span>I agree to participate.<span class="req">(required to continue)</span></span></label>
+   <label class="chk"><input type="checkbox" id="c2"><span>I agree to recorded pre and post video surveys.<span class="req">(required to continue)</span></span></label>
+   <label class="chk"><input type="checkbox" id="c3"><span>I allow approved Research Reflection sections to be used.</span></label>
+   <label class="chk"><input type="checkbox" id="c4"><span>I agree to the recorded focus group and understand the peer confidentiality limitation.</span></label>
+  </fieldset>
+  <p class="note">Questions about the study: <span id="contactText">[STUDY CONTACT NAME, EMAIL, PHONE]</span></p>
+  <p class="err" id="consentErr" role="alert"></p>
+  <div class="row"><button class="btn" id="consentBtn" disabled>Agree and continue</button><button class="btn alt" id="declineBtn">I do not wish to participate</button></div>
+ </div>
+</section>
+
+<style>
+.devwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.devwrap{grid-template-columns:1fr}}
+video{width:100%;aspect-ratio:4/3;background:#0d1a26;border-radius:8px;display:block;object-fit:cover}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .08s}
+</style>
+<section class="view" id="v-device">
+ <div class="card">
+  <h2>Privacy and device check</h2>
+  <div class="devwrap">
+   <div>
+    <video id="preview" playsinline muted autoplay></video>
+    <div class="meter" aria-label="Microphone level"><i id="lvl"></i></div>
+    <p class="note" id="micNote">Speak for a moment. The gold bar should move.</p>
+   </div>
+   <div>
+    <div class="field"><label for="camSel">Camera</label><select id="camSel"></select></div>
+    <div class="field"><label for="micSel">Microphone</label><select id="micSel"></select></div>
+    <strong>Before you record</strong>
+    <ul class="tidy">
+     <li>Use a private, well lit space with a neutral background.</li>
+     <li>Use headphones and a stable connection.</li>
+     <li>Remove pupil work, school names, badges, and identifying materials from view.</li>
+     <li>Do not say the names of pupils, schools, faculty, cooperating teachers, or classmates.</li>
+         </ul>
+   </div>
+  </div>
+  <p class="err" id="devErr" role="alert"></p>
+  <div class="row"><button class="btn" id="camBtn">Turn on camera and microphone</button><button class="btn gold" id="devNext" disabled>My camera and microphone work</button></div>
+  <p class="note">If video creates an accessibility or privacy concern, or the camera will not start, stop and contact the study team. A technology problem will not affect course requirements or grades.</p>
+ </div>
+</section>
+
+<style>
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.qnum{font-weight:700;color:light-dark(var(--safety),var(--star));font-size:15px}
+.qtext{font-size:clamp(20px,2.6vw,24px);line-height:1.4;max-width:60ch;margin:.3em 0 1em;font-family:Antonia,"Iowan Old Style",Georgia,serif}
+.stage{position:relative}
+.badge{position:absolute;top:12px;left:12px;background:#000a;color:#fff;padding:6px 12px;border-radius:20px;font-weight:700;font-size:15px;display:none}
+.badge.live{display:block}.badge.live::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff3b30;margin-right:8px;vertical-align:middle}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.status{min-height:1.6em;margin-top:10px;font-weight:700}
+.dots{display:flex;gap:6px;margin-top:4px}.dots span{width:28px;height:6px;border-radius:3px;background:var(--line)}.dots span.done{background:var(--gold)}.dots span.on{background:light-dark(var(--blue),#fff)}
+</style>
+<section class="view" id="v-prompt">
+ <div class="card">
+  <div class="qhead"><span class="qnum" id="qnum"></span><span class="note" id="qlimit"></span></div>
+  <div class="dots" id="dots"></div>
+  <h2 id="qtopic" style="margin-top:14px"></h2>
+  <p class="qtext" id="qtext"></p>
+  <div class="devwrap">
+   <div class="stage">
+    <video id="live" playsinline muted autoplay></video>
+    <video id="review" playsinline controls hidden></video>
+    <div class="badge" id="badge">0:00</div>
+    <div class="bar"><i id="tbar"></i></div>
+   </div>
+   <div>
+    <p>Take a moment to plan, then record when ready. Stop whenever you finish. You can watch it back and retake before you submit.</p>
+    <div class="row" style="margin-top:6px">
+     <button class="btn rec" id="recBtn">Start recording</button>
+     <button class="btn alt" id="stopBtn" hidden>Stop</button>
+     <button class="btn alt" id="retakeBtn" hidden>Retake</button>
+     <button class="btn gold" id="submitBtn" hidden>Submit this response</button>
+    </div>
+    <div class="field" id="fileBox" hidden>
+     <label for="fileIn">Your browser cannot record here. Record a video with your device, then choose it:</label>
+     <input type="file" id="fileIn" accept="video/*" capture="user">
+    </div>
+    <p class="status" id="qstatus" role="status" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-done">
+ <div class="card">
+  <h2>Thank you. Your responses are submitted.</h2>
+  <p class="lead">Keep this completion receipt for your records. You may now close this page.</p>
+  <p style="font-size:clamp(26px,4vw,34px);font-weight:700;color:light-dark(var(--blue),var(--gold));margin:.4em 0" id="receipt"></p>
+  <p class="note" id="doneNote"></p>
+ </div>
+</section>
+
+<section class="view" id="v-exit">
+ <div class="card"><h2>Thank you for considering the study.</h2><p class="lead">You have chosen not to participate. Nothing was recorded. Your decision does not affect grades, placement, edTPA support, or program standing. You may close this page.</p></div>
+</section>
+</main>
+
+<style>footer{background:var(--blue);color:#d8e2ec;font-size:14px}footer .in{max-width:1040px;margin:auto;padding:18px 20px}</style>
+<footer><div class="in">West Virginia University · Physical Education Teacher Education. Recordings are used only for this study. Your exact edTPA score is never required.</div></footer>
+
+<script>
+{
+/* ===== Settings: edit these ===== */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwA_zZ-gZrZUcOMx1Wm1EHl_HnKwknqanAbHqSDut2x99SwEpXadmLMCnqG4_EC9CMQQw/exec'; // ends in /exec
+const SHOW_DRAFT_BANNER = true;   // set to false once IRB approval is in place
+const CONTACT = '[STUDY CONTACT NAME, EMAIL, PHONE]';
+
+const SURVEYS = {
+ pre: { title:'Pre video survey', limit:90, when:'at the start of the semester',
+  prompts:[
+   ['Prior experiences','Think about your experiences in physical education before entering the PETE program. Describe one experience or person that strongly shaped what you believe good physical education teaching looks like.'],
+   ['Beliefs about teaching','Describe a teaching belief you bring into student teaching. Where did it come from, and how do you expect it to guide your decisions?'],
+   ['Initial engagement with edTPA','What is your current understanding of edTPA, and how are your earlier physical education experiences shaping the way you approach it?'],
+   ['Program preparation','Which PETE course, clinical experience, assignment, or feedback has prepared you most for edTPA? Give a specific example of what you expect to use.'],
+   ['Anticipated supports and barriers','What support do you expect to rely on, and what challenge do you anticipate while completing edTPA during student teaching? Explain why each may matter.']]},
+ post: { title:'Post video survey', limit:120, when:'after the score milestone',
+  prompts:[
+   ['Prior beliefs revisited','Looking back, describe one prior physical education belief or experience that edTPA or student teaching confirmed, challenged, or complicated. Give a specific example.'],
+   ['Preparation that transferred','Which part of your PETE preparation was most useful for completing edTPA? What transferred into the work, and what evidence makes you say that?'],
+   ['Preparation gap','Where did you encounter a gap or conflict among coursework, seminar guidance, placement expectations, and edTPA requirements? How did you respond?'],
+   ['Support and barrier','Describe the support that mattered most and the barrier that was hardest to navigate. What made each influential, and what did you do next?'],
+   ['Program recommendation','What should the PETE program or seminar retain or change for future candidates completing edTPA? Connect your recommendation to an experience from this semester.']]}
+};
+
+/* ===== State ===== */
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+let kind = q.get('s') === 'post' ? 'post' : 'pre';
+let S = SURVEYS[kind];
+let who = {first:'',last:'',email:''};
+let stream = null, rec = null, chunks = [], blob = null, mime = '', takes = 0, idx = 0, t0 = 0, tick = null, actx = null;
+const STEPS = ['Welcome','Consent','Device check','Prompts','Done'];
+
+function show(v, step){
+ document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
+ $('steps').innerHTML = STEPS.map((n,i)=>`<li class="${i===step?'on':i<step?'done':''}">${n}</li>`).join('');
+ scrollTo(0,0);
+}
+
+async function api(body){
+ if (SCRIPT_URL.indexOf('/exec') < 0) throw new Error('This survey link is not connected yet. Please contact the study team.');
+ for (let a=1; a<=3; a++){
+  try{
+   const r = await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(Object.assign({first:who.first,last:who.last,email:who.email,survey:kind},body))});
+   const j = await r.json();
+   if (!j.ok) throw Object.assign(new Error(j.error||'Request failed'),{final:true});
+   return j;
+  }catch(e){ if (e.final || a===3) throw e; await new Promise(r=>setTimeout(r,1500*a)); }
+ }
+}
+
+/* ===== Welcome ===== */
+$('draftNote').hidden = !SHOW_DRAFT_BANNER;
+$('contactText').textContent = CONTACT;
+function applyKind(){
+S = SURVEYS[kind];
+$('title').textContent = S.title;
+$('sub').textContent = `Five recorded responses · up to ${S.limit===90?'90 seconds':'2 minutes'} each · about 12 to 15 minutes`;
+document.title = 'WVU edTPA Study: ' + S.title;
+$('welcomeHead').textContent = 'Welcome to the ' + S.title.toLowerCase();
+$('welcomeLead').textContent = `You will answer five prompts by recording a short video for each one, ${S.when}. Each response can be up to ${S.limit===90?'90 seconds':'2 minutes'}. Complete it in one sitting from a private space.`;
+}
+if (q.get('s')==='pre'||q.get('s')==='post') $('kindBox').hidden = true;
+else $('kPre').checked = true;
+['kPre','kPost'].forEach(i=>$(i).addEventListener('change',e=>{ kind = e.target.value; applyKind(); }));
+applyKind();
+$('procList').innerHTML = ['Five recorded pre survey responses of up to 90 seconds each','Six journal Research Reflections of about 150 to 250 words','One recorded focus group lasting about 45 to 60 minutes','Five recorded post survey responses of up to two minutes each'].map(x=>`<li>${x}</li>`).join('');
+
+$('startBtn').onclick = async () => {
+ who = {first:$('first').value.trim(), last:$('last').value.trim(), email:$('email').value.trim().toLowerCase()};
+ if (!who.first || !who.last){ $('welcomeErr').textContent = 'Please enter your first and last name.'; return; }
+ if (!/^[^@\s]+@([a-z0-9-]+\.)*wvu\.edu$/.test(who.email)){ $('welcomeErr').textContent = 'Please enter your WVU email address (ending in wvu.edu).'; return; }
+ if (!$('kindBox').hidden) $('kindBox').disabled = true;
+ $('welcomeErr').textContent = ''; $('startBtn').disabled = true; $('startBtn').textContent = 'Checking your link…';
+ try{ await api({action:'check'}); show('consent',1); }
+ catch(e){ $('welcomeErr').textContent = e.message; }
+ finally{ $('startBtn').disabled = false; $('startBtn').textContent = 'Begin'; }
+};
+
+/* ===== Consent ===== */
+const req = () => $('consentBtn').disabled = !($('c1').checked && $('c2').checked);
+['c1','c2','c3','c4'].forEach(i=>$(i).addEventListener('change',req));
+$('declineBtn').onclick = () => show('exit',0);
+$('consentBtn').onclick = async () => {
+ $('consentBtn').disabled = true; $('consentErr').textContent = '';
+ try{
+  await api({action:'consent',consent:{participate:$('c1').checked,recorded:$('c2').checked,reflections:$('c3').checked,focus:$('c4').checked}});
+  show('device',2);
+ }catch(e){ $('consentErr').textContent = e.message; req(); }
+};
+
+/* ===== Device check ===== */
+const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+async function startStream(){
+ if (stream) stream.getTracks().forEach(t=>t.stop());
+ const cam = $('camSel').value, mic = $('micSel').value;
+ stream = await navigator.mediaDevices.getUserMedia({
+  video: cam ? {deviceId:{exact:cam},width:{ideal:640},height:{ideal:480}} : {width:{ideal:640},height:{ideal:480},facingMode:'user'},
+  audio: mic ? {deviceId:{exact:mic},echoCancellation:true,noiseSuppression:true} : {echoCancellation:true,noiseSuppression:true}});
+ $('preview').srcObject = stream; $('live').srcObject = stream;
+ meter();
+}
+async function listDevices(){
+ const d = await navigator.mediaDevices.enumerateDevices();
+ const fill = (sel,k) => { const cur = stream && stream.getTracks().find(t=>t.kind===(k==='videoinput'?'video':'audio'));
+  const curId = cur && cur.getSettings().deviceId;
+  sel.innerHTML = d.filter(x=>x.kind===k).map((x,i)=>`<option value="${x.deviceId}">${(x.label||('Device '+(i+1))).replace(/[<>&"]/g,'')}</option>`).join('');
+  if (curId) sel.value = curId; };
+ fill($('camSel'),'videoinput'); fill($('micSel'),'audioinput');
+}
+function meter(){
+ try{
+  if (actx) actx.close();
+  actx = new (window.AudioContext||window.webkitAudioContext)();
+  const an = actx.createAnalyser(); an.fftSize = 512;
+  actx.createMediaStreamSource(stream).connect(an);
+  const buf = new Uint8Array(an.fftSize); let heard = false;
+  const loop = () => { if (!actx || actx.state==='closed') return; an.getByteTimeDomainData(buf);
+   let m=0; for (const v of buf) m = Math.max(m, Math.abs(v-128));
+   const pct = Math.min(100, m/0.9); $('lvl').style.width = pct+'%';
+   if (pct>20 && !heard){ heard = true; $('micNote').textContent = 'Microphone is working.'; }
+   requestAnimationFrame(loop); };
+  loop();
+ }catch(e){}
+}
+$('camBtn').onclick = async () => {
+ $('devErr').textContent = '';
+ if (!canRecord){ $('devErr').textContent = 'This browser cannot record video on this page. You can still continue and upload a video you record with your device. For the best experience use current Chrome, Edge, Firefox, or Safari.'; $('devNext').disabled = false; return; }
+ try{ await startStream(); await listDevices(); $('devNext').disabled = false; $('camBtn').textContent = 'Restart camera'; }
+ catch(e){ $('devErr').textContent = 'The camera or microphone did not start (' + e.name + '). Check that you allowed access in the browser address bar and that no other app is using the camera, then try again.'; }
+};
+['camSel','micSel'].forEach(i=>$(i).addEventListener('change',()=>startStream().catch(e=>$('devErr').textContent='That device could not start: '+e.name)));
+$('devNext').onclick = () => { idx = 0; loadPrompt(); };
+
+/* ===== Prompts ===== */
+function pickMime(){
+ const c = ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4;codecs=avc1,mp4a','video/mp4'];
+ return c.find(m=>MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+}
+const fmt = s => Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function setMode(m){ // ready | recording | review | sending
+ $('recBtn').hidden = m!=='ready'; $('stopBtn').hidden = m!=='recording';
+ $('retakeBtn').hidden = !(m==='review'); $('submitBtn').hidden = !(m==='review');
+ $('live').hidden = m==='review' || !stream; $('review').hidden = m!=='review';
+ $('badge').classList.toggle('live', m==='recording');
+ $('fileBox').hidden = !(!stream && (m==='ready'));
+}
+function loadPrompt(){
+ const [topic,text] = S.prompts[idx];
+ $('qnum').textContent = `Prompt ${idx+1} of ${S.prompts.length}`;
+ $('qlimit').textContent = `Up to ${S.limit===90?'90 seconds':'2 minutes'}`;
+ $('qtopic').textContent = topic; $('qtext').textContent = text;
+ $('dots').innerHTML = S.prompts.map((_,i)=>`<span class="${i<idx?'done':i===idx?'on':''}"></span>`).join('');
+ blob = null; takes = 0; $('tbar').style.width = '0'; $('qstatus').textContent = ''; $('fileIn').value = '';
+ show('prompt',3); setMode('ready');
+}
+$('recBtn').onclick = () => {
+ if (!stream) return;
+ mime = pickMime(); chunks = [];
+ try{ rec = new MediaRecorder(stream, Object.assign({videoBitsPerSecond:700000,audioBitsPerSecond:64000}, mime?{mimeType:mime}:{})); }
+ catch(e){ rec = new MediaRecorder(stream); }
+ rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
+ rec.onstop = () => {
+  clearInterval(tick);
+  blob = new Blob(chunks,{type:(rec.mimeType||mime||'video/webm')});
+  $('review').src = URL.createObjectURL(blob);
+  setMode('review'); $('qstatus').textContent = 'Watch it back if you like, then submit or retake.';
+ };
+ rec.start(1000); takes++; t0 = Date.now(); setMode('recording'); $('qstatus').textContent = 'Recording…';
+ tick = setInterval(()=>{ const s = (Date.now()-t0)/1000;
+  $('badge').textContent = fmt(s)+' / '+fmt(S.limit); $('tbar').style.width = Math.min(100,s/S.limit*100)+'%';
+  if (s >= S.limit){ $('qstatus').textContent = 'Time limit reached. Recording stopped.'; rec.state!=='inactive' && rec.stop(); }
+ },250);
+};
+$('stopBtn').onclick = () => rec && rec.state!=='inactive' && rec.stop();
+$('retakeBtn').onclick = () => { blob = null; $('review').removeAttribute('src'); $('tbar').style.width='0'; $('qstatus').textContent=''; setMode('ready'); };
+$('fileIn').onchange = e => {
+ const f = e.target.files[0]; if (!f) return;
+ if (f.size > 35*1024*1024){ $('qstatus').textContent = 'That file is too large (over 35 MB). Please record a shorter or lower-quality video.'; return; }
+ blob = f; mime = f.type || 'video/mp4'; takes = 1; t0 = 0;
+ $('review').src = URL.createObjectURL(f); setMode('review'); $('qstatus').textContent = 'Watch it back, then submit or choose another file.';
+};
+const toB64 = b => new Promise((res,rej)=>{ const r = new FileReader(); r.onload = () => { const s = String(r.result); res(s.slice(s.indexOf('base64,')+7)); }; r.onerror = rej; r.readAsDataURL(b); });
+$('submitBtn').onclick = async () => {
+ if (!blob) return;
+ $('submitBtn').disabled = true; $('retakeBtn').disabled = true;
+ $('qstatus').textContent = 'Uploading… keep this page open.';
+ try{
+  const secs = t0 ? Math.round(Math.min(S.limit,(Date.now()-t0)/1000)) : '';
+  const data = await toB64(blob);
+  await api({action:'upload',prompt:idx+1,topic:S.prompts[idx][0],mime:blob.type||mime,seconds:secs,takes,data});
+  $('qstatus').textContent = 'Saved.';
+  idx++;
+  if (idx < S.prompts.length) loadPrompt(); else finish();
+ }catch(e){
+  $('qstatus').textContent = 'Upload did not finish: ' + e.message + ' Keep this page open and press Submit again.';
+ }finally{ $('submitBtn').disabled = false; $('retakeBtn').disabled = false; }
+};
+async function finish(){
+ if (stream) stream.getTracks().forEach(t=>t.stop()); if (actx) actx.close();
+ show('done',4); $('receipt').textContent = 'Finishing…';
+ try{ const j = await api({action:'complete'}); $('receipt').textContent = j.receipt; $('doneNote').textContent = 'All five responses were received. Completed ' + new Date().toLocaleString() + '.'; }
+ catch(e){ $('receipt').textContent = 'All responses saved'; $('doneNote').textContent = 'Your five responses were uploaded, but the receipt could not be created. You do not need to record again.'; }
+}
+addEventListener('beforeunload', e => { if ($('v-prompt').classList.contains('on')) { e.preventDefault(); e.returnValue=''; } });
+
+show('welcome',0);
+}
+</script>
+</body>
+</html>
